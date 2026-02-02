@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftTail | Premium Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    
+    <div id="notification-container"></div>
+
+    <div id="welcome-modal" class="welcome-overlay" style="display: none;">
+      <div class="welcome-card">
+        <div class="welcome-icon">✨</div>
+        <h2 id="welcome-text">¡Bienvenido!</h2>
+        <p>Preparando los mejores sabores para ti...</p>
+      </div>
+    </div>
+
+    <section id="login-screen" class="overlay">
+      <div class="login-card">
+        <div class="logo-icon">🍴</div>
+        <h1>SwiftTail</h1>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="login-name" placeholder="Ej. Juanes">
+        </div>
+        <div class="form-group">
+          <label>Select Role</label>
+          <select id="login-role">
+            <option value="customer">Customer</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button id="enter-btn" class="btn-main">Sign In</button>
+      </div>
+    </section>
+
+    <main id="main-app" style="display: none;">
+      <nav class="navbar">
+        <div style="font-weight: 800; font-size: 1.2rem; cursor: pointer;" onclick="showView('menu')">🍴 SwiftTail</div>
+        
+        <div class="search-box">
+          <input type="text" id="product-search" placeholder="Search food..." oninput="searchProducts()">
+        </div>
+
+        <div class="nav-right" style="display: flex; gap: 15px; align-items: center;">
+          <button id="btn-menu" class="nav-link">Menu</button>
+          <button id="btn-my-orders" class="nav-link">My Orders</button>
+          <button id="btn-admin" class="nav-link" style="display:none; color: var(--primary-green);">Admin Panel</button>
+          
+          <div class="user-menu-container">
+            <img id="user-avatar" src="" alt="profile" class="avatar-trigger" onclick="toggleUserDropdown()">
+            <div id="user-dropdown" class="user-dropdown">
+              <div id="display-name-drop" style="font-weight: 700; font-size: 0.8rem; padding: 5px 10px;"></div>
+              <button onclick="showView('profile')">👤 My Profile</button>
+              <hr>
+              <button onclick="logout()" class="logout-btn">🚪 Logout</button>
+            </div>
+          </div>
+
+          <button id="btn-orders-toggle" class="cart-trigger-btn">
+             🛒 <span id="cart-count">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <div id="filter-section" class="filter-bar">
+        <button class="filter-btn active" onclick="filterCategory('All')">All</button>
+        <button class="filter-btn" onclick="filterCategory('Burgers')">Burgers</button>
+        <button class="filter-btn" onclick="filterCategory('Pizza')">Pizza</button>
+        <button class="filter-btn" onclick="filterCategory('Sides')">Sides</button>
+        <button class="filter-btn" onclick="filterCategory('Drinks')">Drinks</button>
+      </div>
+
+      <div class="content-wrapper">
+        <div id="dynamic-view" class="grid"></div>
+      </div>
+    </main>
+
+    <div id="cart-modal" class="cart-overlay" onclick="if(event.target == this) toggleCart()">
+      <div class="cart-drawer">
+        <div class="cart-header">
+          <h3>Your Order</h3>
+          <button onclick="toggleCart()" class="close-btn">✕</button>
+        </div>
+        <div id="cart-items" class="cart-items-list"></div>
+        <div class="cart-footer">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+            <span>Total (Incl. Tax)</span>
+            <strong id="grand-total" style="font-size: 1.2rem;">$0.00</strong>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button onclick="clearCart()" class="btn-secondary">Clear</button>
+            <button onclick="confirmOrder()" class="btn-main" style="flex: 2;">Confirm →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
